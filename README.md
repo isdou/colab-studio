@@ -10,7 +10,7 @@
 
 <p>
   <a href="https://github.com/isdou/colab-studio/releases/latest">
-    <img src="https://img.shields.io/badge/release-v0.2.1-7565cf?style=flat-square&labelColor=f0edfb" alt="Release v0.2.1" />
+    <img src="https://img.shields.io/badge/release-v0.2.2-7565cf?style=flat-square&labelColor=f0edfb" alt="Release v0.2.2" />
   </a>
   <img src="https://img.shields.io/badge/platform-macOS-5f537d?style=flat-square&labelColor=f0edfb" alt="macOS" />
   <img src="https://img.shields.io/badge/host-Antigravity_Plugin-7565cf?style=flat-square&labelColor=f0edfb" alt="Antigravity Plugin" />

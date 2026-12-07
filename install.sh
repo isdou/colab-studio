@@ -34,6 +34,22 @@ if ! command -v colab >/dev/null 2>&1; then
   fi
 fi
 
+# 若之前已运行旧版 MCP 进程，自动触发热重载（或清理旧进程以便下次打开即用新版）
+REFRESHED=0
+if [[ -n "${ANTIGRAVITY_CSRF_TOKEN:-}" ]]; then
+  LS_ADDR="${ANTIGRAVITY_LS_ADDRESS:-localhost:5387}"
+  if curl -sf -H "Content-Type: application/json" \
+    -H "x-codeium-csrf-token: ${ANTIGRAVITY_CSRF_TOKEN}" \
+    -d '{"serverName": "colab-studio_colab-studio"}' \
+    "http://${LS_ADDR}/exa.language_server_pb.LanguageServerService/RefreshMcpServers" >/dev/null 2>&1; then
+    REFRESHED=1
+    echo ">>> 已自动热重载 Colab Studio MCP 服务。"
+  fi
+fi
+if [[ "${REFRESHED}" != "1" ]]; then
+  pkill -f "plugins/colab-studio/dist/server.mjs" >/dev/null 2>&1 || true
+fi
+
 echo ""
-echo "✅ Colab Studio 安装完成！"
-echo "打开 Antigravity → 右侧边栏「+」或左侧栏找到「Colab Studio」即可使用。"
+echo "✅ Colab Studio 安装 / 更新完成！"
+echo "打开 Antigravity → 右侧边栏「+」或左侧栏找到「Colab Studio」即可使用（若面板已打开请关闭重开一次）。"
