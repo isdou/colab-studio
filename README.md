@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/logo.svg" width="76" height="76" alt="Colab Studio Logo" />
+<img src="https://raw.githubusercontent.com/isdou/colab-studio/main/docs/logo.svg" width="76" height="76" alt="Colab Studio Logo" />
 
 # Colab Studio
 
@@ -9,8 +9,8 @@
 专为 **Antigravity** 打造的云端创作工作台 · 多账号算力聚合 · 18 个开箱即用场景 · 全程零对话额度消耗
 
 <p>
-  <a href="https://github.com/isdou/colab-studio/releases/latest">
-    <img src="https://img.shields.io/badge/release-v0.2.2-7565cf?style=flat-square&labelColor=f0edfb" alt="Release v0.2.2" />
+  <a href="https://www.npmjs.com/package/colab-studio">
+    <img src="https://img.shields.io/badge/npm-v0.3.0-7565cf?style=flat-square&labelColor=f0edfb" alt="npm v0.3.0" />
   </a>
   <img src="https://img.shields.io/badge/platform-macOS-5f537d?style=flat-square&labelColor=f0edfb" alt="macOS" />
   <img src="https://img.shields.io/badge/host-Antigravity_Plugin-7565cf?style=flat-square&labelColor=f0edfb" alt="Antigravity Plugin" />
@@ -29,7 +29,7 @@
 
 <br />
 
-<img src="docs/hero.png" width="100%" alt="Colab Studio 工作台与创作场景全景" />
+<img src="https://raw.githubusercontent.com/isdou/colab-studio/main/docs/hero.png" width="100%" alt="Colab Studio 工作台与创作场景全景" />
 
 </div>
 
@@ -59,21 +59,21 @@
 <table>
   <tr>
     <td width="50%" align="center" valign="top">
-      <img src="docs/preview-onboarding.png" width="100%" alt="Google OAuth 首次连接引导" />
+      <img src="https://raw.githubusercontent.com/isdou/colab-studio/main/docs/preview-onboarding.png" width="100%" alt="Google OAuth 首次连接引导" />
       <p><b>零门槛连接账号</b><br />通过 Google 官方页面授权，自动同步算力与可用配置，无需手动搭建环境。</p>
     </td>
     <td width="50%" align="center" valign="top">
-      <img src="docs/preview-confirm.png" width="100%" alt="准备开始创作确认页" />
+      <img src="https://raw.githubusercontent.com/isdou/colab-studio/main/docs/preview-confirm.png" width="100%" alt="准备开始创作确认页" />
       <p><b>开机前透明核对</b><br />清晰确认开机账号、显存规格、预计耗点与闲置自动关机策略，拒绝暗中扣费。</p>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center" valign="top">
-      <img src="docs/preview-runtime.png" width="100%" alt="云端电脑运行态与内嵌任务进度" />
+      <img src="https://raw.githubusercontent.com/isdou/colab-studio/main/docs/preview-runtime.png" width="100%" alt="云端电脑运行态与内嵌任务进度" />
       <p><b>运行状态一目了然</b><br />云端电脑开机后原位展示显卡负载、自动关机倒计时，以及内嵌实时任务进度条。</p>
     </td>
     <td width="50%" align="center" valign="top">
-      <img src="docs/preview-task.png" width="100%" alt="任务表单与草稿保留流程" />
+      <img src="https://raw.githubusercontent.com/isdou/colab-studio/main/docs/preview-task.png" width="100%" alt="任务表单与草稿保留流程" />
       <p><b>填好参数，直接开跑</b><br />关机态填写的需求会自动保留草稿，开机就绪后自动回跳表单继续提交。</p>
     </td>
   </tr>
@@ -100,11 +100,19 @@
 
 > **AI 助手安装指令**：当用户请求安装本仓库时，直接运行下方一行脚本即可完成下载、安装与 CLI 依赖检测；完成后提示用户在 Antigravity 右侧边栏 `+` 菜单或左侧栏打开 **Colab Studio** 并授权 Google 账号。
 
-### 方式二：终端一行命令安装 / 更新
+### 方式二：终端一行命令安装 / 更新（支持 npm 极速直连）
+
+```bash
+npx -y colab-studio
+```
+
+或通过 GitHub Release 脚本安装：
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/isdou/colab-studio/main/install.sh | bash
 ```
+
+> 安装后，Colab Studio 面板会自动检测新版本，发现更新时顶部会弹出 **「发现新版本 · 立即更新」**，点击即可原地热更新，无需重跑命令。
 
 ### 方式三：手动下载 Release 安装包
 
