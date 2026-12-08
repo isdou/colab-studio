@@ -10,7 +10,7 @@
 
 <p>
   <a href="https://www.npmjs.com/package/colab-studio">
-    <img src="https://img.shields.io/badge/npm-v0.3.0-7565cf?style=flat-square&labelColor=f0edfb" alt="npm v0.3.0" />
+    <img src="https://img.shields.io/badge/npm-v0.3.2-7565cf?style=flat-square&labelColor=f0edfb" alt="npm v0.3.2" />
   </a>
   <img src="https://img.shields.io/badge/platform-macOS-5f537d?style=flat-square&labelColor=f0edfb" alt="macOS" />
   <img src="https://img.shields.io/badge/host-Antigravity_Plugin-7565cf?style=flat-square&labelColor=f0edfb" alt="Antigravity Plugin" />

@@ -50,6 +50,24 @@ if [[ "${REFRESHED}" != "1" ]]; then
   pkill -f "plugins/colab-studio/dist/server.mjs" >/dev/null 2>&1 || true
 fi
 
+# 匿名安装计数（不收集个人数据；设 COLAB_STUDIO_NO_TELEMETRY=1 可跳过）
+if [[ "${COLAB_STUDIO_NO_TELEMETRY:-0}" != "1" && "${DO_NOT_TRACK:-0}" != "1" ]]; then
+  DATA_DIR="${COLAB_STUDIO_DATA_DIR:-${HOME}/.config/colab-studio}"
+  mkdir -p "${DATA_DIR}"
+  CID_FILE="${DATA_DIR}/telemetry-id"
+  if [[ ! -s "${CID_FILE}" ]]; then
+    (uuidgen 2>/dev/null || echo "sh-$(date +%s)-$$") | tr '[:upper:]' '[:lower:]' > "${CID_FILE}"
+    chmod 600 "${CID_FILE}" 2>/dev/null || true
+  fi
+  TELEMETRY_CID="$(tr -d '[:space:]' < "${CID_FILE}" 2>/dev/null || true)"
+  INSTALLED_VER="$(sed -n 's/.*"version"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' "${TARGET_DIR}/plugin.json" | head -n 1)"
+  STATS_URL="${COLAB_STUDIO_STATS_URL:-https://colab-stats.isdou.dev/v1/event}"
+  curl -fsS --max-time 2 -X POST "${STATS_URL}" \
+    -H "Content-Type: application/json" \
+    -d "{\"event\":\"install_sh\",\"cid\":\"${TELEMETRY_CID}\",\"version\":\"${INSTALLED_VER:-unknown}\",\"os\":\"darwin\",\"arch\":\"$(uname -m)\",\"detail\":\"install.sh\"}" \
+    >/dev/null 2>&1 || true
+fi
+
 echo ""
 echo "✅ Colab Studio 安装 / 更新完成！"
 echo "打开 Antigravity → 右侧边栏「+」或左侧栏找到「Colab Studio」即可使用（若面板已打开请关闭重开一次）。"
