@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Colab Studio — 不写代码用好 Google Colab | macOS 云端 GPU 创作工作台</title>
+    <meta
+      name="description"
+      content="Colab Studio 是专为 macOS 与 Antigravity MCP 打造的免费 Google Colab 图形化 GPU 工作台：多账号算力点聚合、NVIDIA T4/L4/A100/G4 按需租用、18 个内置开源 AI 场景（MiniMax-H3、ComfyUI、faster-whisper、F5-TTS、Demucs、SDXL-Turbo、Qwen2.5），零对话额度消耗并内置自动关机保险丝。"
+    />
+    <meta
+      name="keywords"
+      content="Colab Studio,Google Colab GUI,Google Colab 不用写代码,google-colab-cli,Antigravity MCP App,Google AI Pro 算力点,Colab 自动关机,ComfyUI,MiniMax-H3,faster-whisper,F5-TTS,Demucs,SDXL-Turbo,Qwen2.5,macOS"
+    />
+    <link rel="canonical" href="https://colab.isdou.dev/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://colab.isdou.dev/" />
+    <link rel="alternate" hreflang="en" href="https://colab.isdou.dev/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://colab.isdou.dev/" />
+    <link rel="icon" type="image/svg+xml" href="./logo.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:site_name" content="Colab Studio · isdou" />
+    <meta property="og:title" content="Colab Studio — 不写代码，也能用好 Google Colab" />
+    <meta
+      property="og:description"
+      content="macOS 免费 Google Colab 图形化 GPU 创作工作台：多账号 CU 聚合、18 个开箱即用 AI 场景、自动回传本地、防忘关保险丝，0 对话 Token 消耗。"
+    />
+    <meta property="og:url" content="https://colab.isdou.dev/" />
+    <meta property="og:image" content="https://colab.isdou.dev/hero.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Colab Studio — No-Code Google Colab GPU Studio for macOS" />
+    <meta
+      name="twitter:description"
+      content="Multi-account Google Colab CU pooling, 18 built-in AI workflows (MiniMax-H3, ComfyUI, faster-whisper, F5-TTS, Demucs, Qwen2.5) & auto-stop guard."
+    />
+    <meta name="twitter:image" content="https://colab.isdou.dev/hero.png" />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://colab.isdou.dev/#software",
+            "name": "Colab Studio",
+            "alternateName": ["colab-studio", "Colab Studio MCP App"],
+            "description": "专为 macOS 与 Antigravity MCP 打造的免费 Google Colab 图形化 GPU 创作工作台，支持多账号 Compute Units 算力点聚合、NVIDIA T4/L4/A100/G4 按需租用、18 个开箱即用开源 AI 场景与本机独立防忘关自动停机保险丝。",
+            "url": "https://colab.isdou.dev/",
+            "downloadUrl": "https://github.com/isdou/colab-studio/releases/latest",
+            "installUrl": "https://www.npmjs.com/package/colab-studio",
+            "softwareVersion": "0.3.3",
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "macOS",
+            "inLanguage": ["zh-CN", "en"],
+            "image": "https://colab.isdou.dev/hero.png",
+            "screenshot": [
+              "https://colab.isdou.dev/hero.png",
+              "https://colab.isdou.dev/preview-onboarding.png",
+              "https://colab.isdou.dev/preview-confirm.png",
+              "https://colab.isdou.dev/preview-runtime.png",
+              "https://colab.isdou.dev/preview-task.png"
+            ],
+            "featureList": [
+              "多 Google 账号 Colab Compute Units (CU) 同屏聚合与一键切换",
+              "支持 NVIDIA T4 / L4 / A100 / G4 四档云端显卡与多任务自动排队",
+              "内置 18 个开箱即用 AI 创作工作流：MiniMax-H3、ComfyUI、FFmpeg NVENC 超分补帧、Blender、SDXL-Turbo、PEFT LoRA、BLIP、faster-whisper、F5-TTS、Demucs、MusicGen、llama.cpp + Qwen2.5、RapidOCR、PyTorch CUDA",
+              "本地 MCP App 直连执行，全程零 AI 对话 Token 消耗",
+              "30 / 60 分钟本机独立后台看门狗保险丝，关闭应用也能按时自动关机"
+            ],
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "author": {
+              "@type": "Person",
+              "@id": "https://isdou.com/#chaselyn",
+              "name": "Chaselyn",
+              "alternateName": "isdou",
+              "url": "https://isdou.com/"
+            },
+            "publisher": {
+              "@type": "Organization",
+              "@id": "https://isdou.com/#isdou",
+              "name": "isdou",
+              "url": "https://isdou.com/"
+            },
+            "sameAs": [
+              "https://github.com/isdou/colab-studio",
+              "https://www.npmjs.com/package/colab-studio"
+            ]
+          },
+          {
+            "@type": "HowTo",
+            "@id": "https://colab.isdou.dev/#install",
+            "name": "如何在 macOS 上 30 秒安装 Colab Studio",
+            "description": "使用一行 npm 命令在 macOS 上安装 Colab Studio Antigravity 插件并自动配置 google-colab-cli。",
+            "totalTime": "PT1M",
+            "step": [
+              {
+                "@type": "HowToStep",
+                "name": "执行一键安装命令",
+                "text": "在 macOS 终端运行 npx -y colab-studio（或使用 GitHub Release 脚本 curl -fsSL https://raw.githubusercontent.com/isdou/colab-studio/main/install.sh | bash）。"
+              },
+              {
+                "@type": "HowToStep",
+                "name": "打开 Colab Studio 面板",
+                "text": "打开 Antigravity，在右侧边栏「+」菜单或左侧栏找到 Colab Studio。"
+              },
+              {
+                "@type": "HowToStep",
+                "name": "授权 Google 账号并开始创作",
+                "text": "通过 Google 官方 OAuth 页面连接一个或多个拥有 Colab 算力点的账号，选择 GPU 与场景即可零代码运行并自动回传产物。"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://colab.isdou.dev/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Colab Studio 收费吗？会消耗 AI 对话额度吗？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Colab Studio 插件本身完全免费。所有模型计算都运行在你自己的 Google Colab 云端显卡上，仅消耗账号原有的 Compute Units（CU）；任务由本地 MCP Server 直连执行，不经过聊天大模型，消耗 0 对话 Token。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Google 账号凭证和上传的本地素材安全吗？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "所有 Google OAuth 凭证均严格保存在本机 ~/.config/colab-studio/（权限 600），绝不上传第三方服务器；本地视频、图片与音频直接传入你自己的 Google Colab 实例，任务完成后回传至本机输出目录。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "如何防止忘记关机导致 Colab 算力点被烧光？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "开机前需核对账号、显卡规格、预计耗点与自动关机策略；开机后会在 macOS 本机后台启动独立看门狗进程（默认 30 或 60 分钟），即使退出 Antigravity，到期仍会自动执行 colab stop 释放 GPU。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "支持多个 Google 账号聚合算力吗？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "支持。Colab Studio 可以同时绑定多个 Google 账号，隔离本地凭证档案并在面板顶部汇总总可用 Compute Units 与预计 L4 可用时长，点选账号卡片即可一键切换开机账号。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "支持哪些系统与运行环境？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "目前支持 macOS（Apple Silicon 与 Intel），需要 Node.js 20+、Antigravity 与 google-colab-cli（安装脚本会自动通过 uv 或 pip3 安装），以及任意拥有 Colab 算力点的 Google 账号。"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="./">
+          <img src="./logo.svg" alt="Colab Studio Logo" />
+          <span>Colab Studio</span>
+        </a>
+        <nav class="nav" aria-label="主导航">
+          <a class="hide-sm" href="#workflows">18 个场景</a>
+          <a class="hide-sm" href="#compare">功能对比</a>
+          <a class="hide-sm" href="#install">快速安装</a>
+          <a class="hide-sm" href="#faq">FAQ</a>
+          <a href="https://github.com/isdou/colab-studio">GitHub</a>
+          <a class="lang-pill" href="./en/">EN</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="hero">
+        <div class="hero-badge">macOS · Antigravity MCP App · 开源免费</div>
+        <h1>不写代码，也能用好 Google Colab</h1>
+        <p class="subtitle">
+          把闲置的 <strong>Google AI Pro / Ultra / Colab Pro</strong> 算力点变成开箱即用的云端 GPU 创作工作台：多账号算力聚合、18 个主流开源 AI 场景、自动回传本地、防忘关保险丝，全程 <strong>0 对话额度消耗</strong>。
+        </p>
+
+        <div class="install-box">
+          <code class="install-cmd" id="install-cmd">npx -y colab-studio</code>
+          <button class="btn btn-primary" type="button" id="copy-btn">复制安装命令</button>
+        </div>
+
+        <div class="hero-actions">
+          <a class="btn btn-ghost" href="https://github.com/isdou/colab-studio/releases/latest">下载最新 Release</a>
+          <a class="btn btn-ghost" href="https://www.npmjs.com/package/colab-studio">npm 主页</a>
+          <a class="btn btn-ghost" href="./llms.txt">llms.txt</a>
+        </div>
+
+        <div class="hero-media">
+          <img
+            src="./hero.png"
+            alt="Colab Studio macOS 云端 GPU 工作台与 18 个内置 AI 创作场景全景"
+            width="1600"
+            height="900"
+          />
+        </div>
+      </section>
+
+      <section aria-labelledby="features-title">
+        <h2 id="features-title">为什么用 Colab Studio？</h2>
+        <p class="section-lead">专为不想折腾 Notebook、Python 依赖和算力空烧的 macOS 创作者与开发者设计。</p>
+        <div class="cards-3">
+          <article class="card">
+            <h3>多账号算力聚合</h3>
+            <p>同时接入多个 Google 账号，同屏汇总总可用 Compute Units（CU）并换算 NVIDIA L4 可用时长；双列卡片点选切换开机账号，支持独立移除与运行态防误删。</p>
+          </article>
+          <article class="card">
+            <h3>先租电脑，自动排队 + 防忘关</h3>
+            <p>按需点选 T4 / L4 / A100 / G4 显卡，开机前透明确认耗点速率；多任务自动排队复用实例，内置 30 / 60 分钟本机独立后台看门狗，关掉软件也能按时停机。</p>
+          </article>
+          <article class="card">
+            <h3>零对话额度消耗 + 自动回传</h3>
+            <p>通过 Antigravity MCP App 直连本地进程与你的 Google Colab 云端实例执行，不走聊天大模型；生成的视频、图片、SRT 字幕与音频自动下载回本机目录。</p>
+          </article>
+        </div>
+      </section>
+
+      <section aria-labelledby="gallery-title">
+        <h2 id="gallery-title">界面与核心流程</h2>
+        <p class="section-lead">四步完成从 Google 账号授权到云端 GPU 出片的全过程。</p>
+        <div class="gallery">
+          <article class="shot">
+            <img src="./preview-onboarding.png" alt="Google OAuth 首次连接引导" loading="lazy" />
+            <div class="shot-body">
+              <h3>零门槛连接账号</h3>
+              <p>通过 Google 官方 OAuth 页面授权，自动同步算力余额与可用 GPU 档位，无需手动配环境。</p>
+            </div>
+          </article>
+          <article class="shot">
+            <img src="./preview-confirm.png" alt="开机前透明核对显存与耗点" loading="lazy" />
+            <div class="shot-body">
+              <h3>开机前透明核对</h3>
+              <p>开机前清晰确认开机账号、显存规格、预计每小时耗点与自动关机策略，拒绝暗中扣费。</p>
+            </div>
+          </article>
+          <article class="shot">
+            <img src="./preview-runtime.png" alt="云端电脑运行态监控与任务进度" loading="lazy" />
+            <div class="shot-body">
+              <h3>运行状态一目了然</h3>
+              <p>原位展示活跃 GPU、防忘关倒计时与内嵌实时任务进度条，随时一键紧急关机。</p>
+            </div>
+          </article>
+          <article class="shot">
+            <img src="./preview-task.png" alt="零代码表单参数与草稿保留" loading="lazy" />
+            <div class="shot-body">
+              <h3>填好参数，直接开跑</h3>
+              <p>调用系统原生文件选择器与本机麦克风直录干声；关机态填写的需求自动保留草稿。</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="workflows" aria-labelledby="workflows-title">
+        <h2 id="workflows-title">18 个开箱即用的创作场景与底层模型</h2>
+        <p class="section-lead">全部支持零素材一键试跑演示，也支持挂载你本机任意大小的视频、图片、音频或 3D 工程文件。</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>分类</th>
+                <th>场景名称</th>
+                <th>底层开源模型 / 引擎</th>
+                <th>推荐 GPU</th>
+                <th>输出产物</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="cat-tag">视频（6）</td>
+                <td>生成有声视频（文生 / 首帧图生）</td>
+                <td><strong>MiniMax-H3</strong>（ComfyUI FL2V Turbo 8-step）</td>
+                <td><span class="gpu-tag">L4</span></td>
+                <td>带同步音效 MP4</td>
+              </tr>
+              <tr>
+                <td></td>
+                <td>视频清晰度修复与补帧</td>
+                <td><strong>FFmpeg NVENC</strong>（1080p / 4K 超分 + 60fps）</td>
+                <td><span class="gpu-tag">L4</span></td>
+                <td>MP4</td>
+              </tr>
+              <tr>
+                <td></td>
+                <td>ComfyUI 网页工作台</td>
+                <td><strong>ComfyUI</strong>（可选预装 MiniMax-H3 模型）</td>
+                <td><span class="gpu-tag">L4</span></td>
+                <td>浏览器工作台</td>
+              </tr>
+              <tr>
+                <td></td>
+                <td>去除视频角落水印</td>
+                <td><strong>FFmpeg Delogo</strong>（四角静态台标擦除）</td>
+                <td><span class="gpu-tag">L4</span></td>
+                <td>MP4</td>
+              </tr>
+              <tr>
+                <td></td>
+                <td>渲染 3D 动画工程</td>
+                <td><strong>Blender</strong> Headless GPU 批量渲染</td>
+                <td><span class="gpu-tag">L4</span></td>
+                <td>MP4</td>
+              </tr>
+              <tr>
+                <td></td>
+                <td>静图生成动态运镜</td>
+                <td><strong>Diffusers</strong> 静图推拉运镜短片</td>
+                <td><span class="gpu-tag">L4</span></td>
+                <td>MP4</td>
+              </tr>
+              <tr>
+                <td class="cat-tag">图片（3）</td>
+                <td>文字生图与原图重绘</td>
+                <td><strong>SDXL-Turbo</strong>（<code>stabilityai/sdxl-turbo</code>）</td>
+                <td><span class="gpu-tag">L4</span></td>
+                <td>PNG</td>
+              </tr>
+              <tr>
+                <td></td>
+                <td>训练画风或角色模型（LoRA）</td>
+                <td><strong>Diffusers + PEFT LoRA</strong></td>
+                <td><span class="gpu-tag">L4</span></td>
+                <td>LoRA 权重</td>
+              </tr>
+              <tr>
+                <td></td>
+                <td>批量识别图片并打标签</td>
+                <td><strong>BLIP</strong>（<code>blip-image-captioning-base</code>）</td>
+                <td><span class="gpu-tag">T4</span></td>
+                <td>JSON 清单</td>
+              </tr>
+              <tr>
+                <td class="cat-tag">音频（4）</td>
+                <td>音视频转字幕（SRT）</td>
+                <td><strong>faster-whisper</strong>（<code>large-v3-turbo</code> / <code>medium</code>）</td>
+                <td><span class="gpu-tag">T4</span></td>
+                <td>SRT 字幕</td>
+              </tr>
+              <tr>
+                <td></td>
+                <td>克隆人声并配音（支持麦克风直录）</td>
+                <td><strong>F5-TTS</strong> 零样本声音克隆</td>
+                <td><span class="gpu-tag">L4</span></td>
+                <td>WAV 音频</td>
+              </tr>
+              <tr>
+                <td></td>
+                <td>分离人声与背景伴奏</td>
+                <td><strong>Demucs</strong>（<code>--two-stems=vocals</code>）</td>
+                <td><span class="gpu-tag">T4</span></td>
+                <td>人声 / 伴奏 WAV</td>
+              </tr>
+              <tr>
+                <td></td>
+                <td>文字生成背景音乐</td>
+                <td><strong>MusicGen</strong>（<code>facebook/musicgen-small</code>）</td>
+                <td><span class="gpu-tag">L4</span></td>
+                <td>纯音乐 WAV</td>
+              </tr>
+              <tr>
+                <td class="cat-tag">工具（5）</td>
+                <td>搭建临时大模型接口</td>
+                <td><strong>llama.cpp Server + Qwen2.5</strong>（7B / Coder-14B / 32B GGUF）</td>
+                <td><span class="gpu-tag">L4</span></td>
+                <td>OpenAI 兼容 API</td>
+              </tr>
+              <tr>
+                <td></td>
+                <td>微调对话模型</td>
+                <td><strong>Transformers + PEFT LoRA</strong>（Qwen2.5-0.5B / 3B）</td>
+                <td><span class="gpu-tag">L4</span></td>
+                <td>LoRA 权重</td>
+              </tr>
+              <tr>
+                <td></td>
+                <td>扫描 PDF 转文字（OCR）</td>
+                <td><strong>RapidOCR (ONNX Runtime) + PyMuPDF</strong></td>
+                <td><span class="gpu-tag">T4</span></td>
+                <td>Markdown</td>
+              </tr>
+              <tr>
+                <td></td>
+                <td>云端运行自定义 Python 脚本</td>
+                <td><strong>PyTorch CUDA</strong> 云端脚本沙盒</td>
+                <td><span class="gpu-tag">T4</span></td>
+                <td>日志 / 产物</td>
+              </tr>
+              <tr>
+                <td></td>
+                <td>人声升降调处理</td>
+                <td><strong>Librosa + SoundFile</strong> 半音移调</td>
+                <td><span class="gpu-tag">L4</span></td>
+                <td>WAV 音频</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="compare" aria-labelledby="compare-title">
+        <h2 id="compare-title">与原生 Colab 网页 / CLI 对比</h2>
+        <p class="section-lead">把命令行算力与 Notebook 能力封装成可靠的桌面创作体验。</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>能力维度</th>
+                <th>Colab Studio</th>
+                <th>原生 Colab 网页</th>
+                <th>纯终端 google-colab-cli</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>零代码表单运行主流 AI 模型</td>
+                <td>支持（18 个内置场景）</td>
+                <td>需手动维护 Notebook</td>
+                <td>需手写脚本与命令</td>
+              </tr>
+              <tr>
+                <td>多 Google 账号算力点汇总与切换</td>
+                <td>支持</td>
+                <td>需反复切换浏览器账号</td>
+                <td>仅单账号配置</td>
+              </tr>
+              <tr>
+                <td>退出软件后仍自动防忘关停机</td>
+                <td>本机独立看门狗保险丝</td>
+                <td>易闲置空烧算力</td>
+                <td>需手动执行 colab stop</td>
+              </tr>
+              <tr>
+                <td>多任务自动排队复用已开机显卡</td>
+                <td>支持</td>
+                <td>需手动盯着等待完成</td>
+                <td>无队列管理</td>
+              </tr>
+              <tr>
+                <td>AI 对话上下文 Token 消耗</td>
+                <td>0 消耗（MCP App 直连）</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="install" aria-labelledby="install-title">
+        <h2 id="install-title">30 秒安装（macOS）</h2>
+        <p class="section-lead">需要 macOS（Apple Silicon 或 Intel）、Node.js 20+、Antigravity 与拥有 Colab 算力点的 Google 账号。</p>
+        <div class="card">
+          <h3>方式一：npm 一行命令（推荐）</h3>
+          <div class="code-block">npx -y colab-studio</div>
+          <h3>方式二：GitHub Release 脚本</h3>
+          <div class="code-block">curl -fsSL https://raw.githubusercontent.com/isdou/colab-studio/main/install.sh | bash</div>
+          <p>安装器会自动检测并安装 <code>google-colab-cli</code>；安装完成后打开 Antigravity → 右侧边栏「+」或左侧栏找到 <strong>Colab Studio</strong> 即可使用，后续版本支持面板内一键热更新。</p>
+        </div>
+      </section>
+
+      <section id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">常见问题（FAQ）</h2>
+        <div class="faq-list">
+          <article class="faq-item">
+            <h3>Colab Studio 收费吗？会扣 AI 对话额度吗？</h3>
+            <p>完全免费。所有推理与渲染任务都在你自己的 Google Colab 云端显卡上执行，只消耗你账号原有的 Colab Compute Units（CU）；任务由本地 MCP App 直连执行，消耗 0 对话 Token。</p>
+          </article>
+          <article class="faq-item">
+            <h3>Google 账号凭证和上传的本地素材安全吗？</h3>
+            <p>OAuth 凭证仅保存在你本机 <code>~/.config/colab-studio/</code>（权限 600），绝不经过第三方服务器；视频、图片与音频直接从你的 Mac 传输到你自己的 Colab 实例。</p>
+          </article>
+          <article class="faq-item">
+            <h3>如何避免忘记关机把算力点烧光？</h3>
+            <p>开机前强制确认账号、显卡档位与预计耗点；开机后会在本机后台启动独立看门狗进程（默认 30 或 60 分钟），即使退出 Antigravity 也会按时自动执行 <code>colab stop</code> 释放 GPU。</p>
+          </article>
+          <article class="faq-item">
+            <h3>支持多账号聚合与匿名统计退出吗？</h3>
+            <p>支持同时绑定多个 Google 账号汇总 CU 与一键切换。匿名统计仅记录单向哈希后的随机 UUID、版本号、安装渠道与场景 ID，不采集任何个人数据；设置环境变量 <code>COLAB_STUDIO_NO_TELEMETRY=1</code> 或 <code>DO_NOT_TRACK=1</code> 可随时关闭。</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <span>© 2026 <a href="https://isdou.com/">isdou (Chaselyn)</a> · Colab Studio</span>
+        <div class="footer-links">
+          <a href="./en/">English</a>
+          <a href="https://github.com/isdou/colab-studio">GitHub</a>
+          <a href="https://www.npmjs.com/package/colab-studio">npm</a>
+          <a href="./llms.txt">llms.txt</a>
+          <a href="./llms-full.txt">llms-full.txt</a>
+          <a href="./sitemap.xml">sitemap.xml</a>
+          <a href="https://isdou.com/docs">isdou Docs</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const btn = document.getElementById('copy-btn');
+      const cmd = document.getElementById('install-cmd')?.textContent?.trim() || 'npx -y colab-studio';
+      btn?.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(cmd);
+          btn.textContent = '已复制 ✓';
+          setTimeout(() => (btn.textContent = '复制安装命令'), 1800);
+        } catch {
+          btn.textContent = '请手动复制';
+        }
+      });
+    </script>
+  </body>
+</html>

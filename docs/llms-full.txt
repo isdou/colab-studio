@@ -1,0 +1,122 @@
+# Colab Studio — Full Technical & Product Reference (llms-full.txt)
+
+> Canonical Website (ZH): https://colab.isdou.dev/
+> Canonical Website (EN): https://colab.isdou.dev/en/
+> GitHub: https://github.com/isdou/colab-studio
+> npm: https://www.npmjs.com/package/colab-studio
+> Author & Publisher: Chaselyn / isdou (https://isdou.com/)
+> Latest Version: 0.3.3 (macOS)
+
+## 1. Executive Summary
+
+**Colab Studio** is a no-code visual cloud GPU workbench built as an **Antigravity MCP App plugin** for **macOS**. It wraps Google's official `google-colab-cli` in a clean side-pane / full-pane interface so creators, developers, and subscribers of **Google AI Pro, Google AI Ultra, or Colab Pro** can put their unused Google Colab Compute Units (CU) to work without writing Python or babysitting Jupyter notebooks.
+
+Core design principles:
+1. **Zero LLM Chat Token Usage**: Tasks execute directly between the local MCP server and the user's own Google Colab GPU runtime, bypassing chat model context.
+2. **Multi-Account Compute Units Pooling**: Add multiple Google accounts with isolated local credential profiles (`~/.config/colab-studio/accounts/`), view total CU balance and estimated NVIDIA L4 hours, and switch the active compute account in one click.
+3. **Rent-First GPU & Job Queue**: Boot a GPU (**T4, L4, A100, or G4**) after reviewing upfront burn-rate details, then submit multiple jobs that automatically queue and reuse the warm runtime.
+4. **Independent Local Auto-Stop Watchdog**: Spawns a detached macOS background watchdog (30 / 60 minutes configurable) that runs `colab stop` on schedule even if Antigravity is quit, preventing runaway Colab credit drain.
+5. **Local-First Credentials & Direct Transfer**: OAuth credentials stay on the user's Mac (`chmod 600`). Local videos, images, audio, and `.blend` files upload directly to the user's Colab session, and results sync straight back to `~/.config/colab-studio/outputs/`.
+
+## 2. Complete 18 Built-In Workflows
+
+### Video (6 Workflows)
+1. **minimax-h3 — Synchronized Audio-Video Generation**
+   - Engine: MiniMax-H3 (ComfyUI FL2V Turbo 8-step, `Comfy-Org/MiniMax-H3`)
+   - Input: Optional first-frame reference image + text prompt + duration (5s / 10s)
+   - Default GPU: L4 · Output: MP4 with synchronized audio
+2. **upscale — Video Upscaling & 60fps Interpolation**
+   - Engine: FFmpeg NVENC (`h264_nvenc` / `libx264`, Lanczos scaling, `minterpolate` 60fps)
+   - Input: Local video + target resolution (1080p / 4K) + frame rate mode
+   - Default GPU: L4 · Output: MP4
+3. **comfyui-ssh — ComfyUI Web Workbench**
+   - Engine: ComfyUI web interface exposed from Colab GPU (clean preset or MiniMax-H3 preloaded preset)
+   - Mode: Long-running interactive service · Default GPU: L4
+4. **video-inpaint — Corner Watermark Removal**
+   - Engine: FFmpeg `delogo` filter (top-right, bottom-right, top-left, bottom-left)
+   - Default GPU: L4 · Output: MP4
+5. **blender-render — 3D Animation Scene Rendering**
+   - Engine: Headless Blender GPU batch rendering + FFmpeg MP4 assembly (48 / 120 frames)
+   - Default GPU: L4 · Output: MP4
+6. **video-remix — Still Image to Dynamic Camera Motion**
+   - Engine: Diffusers pipeline turning a still image into a cinematic push-in short clip
+   - Default GPU: L4 · Output: MP4
+
+### Image (3 Workflows)
+7. **image-gen — Text-to-Image & Image-to-Image**
+   - Engine: SDXL-Turbo (`stabilityai/sdxl-turbo` via Diffusers)
+   - Input: Optional reference image, prompt, strength (0.35 / 0.5 / 0.75), aspect ratio (16:9, 1:1, 9:16)
+   - Default GPU: L4 · Output: PNG
+8. **image-lora — Style / Character LoRA Training**
+   - Engine: Diffusers + PEFT LoRA (`100` or `400` steps, custom trigger word, folder of reference images)
+   - Default GPU: L4 · Output: Trained LoRA weights
+9. **image-tagger — Batch Image Captioning & Tagging**
+   - Engine: BLIP (`Salesforce/blip-image-captioning-base`)
+   - Input: Folder of images · Default GPU: T4 · Output: JSON caption manifest
+
+### Audio (4 Workflows)
+10. **whisper — Audio / Video to SRT Subtitles**
+    - Engine: faster-whisper (`large-v3-turbo` or `medium`)
+    - Default GPU: T4 · Output: Timestamped `.srt` subtitle file
+11. **voice-clone — Zero-Shot Voice Cloning & TTS**
+    - Engine: F5-TTS (`f5-tts_infer-cli`), with native macOS microphone recording (24kHz mono WAV via ffmpeg)
+    - Default GPU: L4 · Output: Cloned speech WAV
+12. **audio-stem — Vocal & Background Music Separation**
+    - Engine: Demucs (`--two-stems=vocals`)
+    - Default GPU: T4 · Output: Isolated vocal / accompaniment WAV
+13. **ai-music — Text-to-Background Music**
+    - Engine: MusicGen (`facebook/musicgen-small`, 15s / 30s)
+    - Default GPU: L4 · Output: WAV music track
+
+### Tools & LLM (5 Workflows)
+14. **llm-api — Temporary OpenAI-Compatible LLM API**
+    - Engine: `llama-cpp-python[server]` serving Qwen2.5 GGUF models (`Qwen2.5-7B-Instruct`, `Qwen2.5-Coder-14B-Instruct`, `Qwen2.5-32B-Instruct`)
+    - Mode: Interactive service · Default GPU: L4
+15. **llm-finetune — Conversational Model LoRA Fine-Tuning**
+    - Engine: Transformers + PEFT LoRA on `Qwen/Qwen2.5-0.5B-Instruct` or `Qwen/Qwen2.5-3B-Instruct` with custom JSONL dataset
+    - Default GPU: L4 · Output: LoRA adapter weights
+16. **doc-ocr — Scanned PDF / Image OCR to Markdown**
+    - Engine: RapidOCR (`rapidocr-onnxruntime`) + PyMuPDF
+    - Default GPU: T4 · Output: Markdown text
+17. **cuda-sandbox — Cloud PyTorch / CUDA Python Script Runner**
+    - Engine: PyTorch CUDA runtime executing custom user Python scripts and syncing logs/outputs
+    - Default GPU: T4
+18. **rvc-train — Vocal Pitch Shifting**
+    - Engine: Librosa + SoundFile semitone pitch adjustment
+    - Default GPU: L4 · Output: Processed WAV
+
+## 3. Comparison: Colab Studio vs Web Colab vs Raw CLI
+
+- **No Python / Notebook authoring required**: Colab Studio (Yes) vs Colab Web (No) vs `google-colab-cli` (No)
+- **Multi-account Compute Units aggregation**: Colab Studio (Yes) vs Colab Web (No) vs `google-colab-cli` (No)
+- **Detached auto-stop watchdog guard**: Colab Studio (Yes) vs Colab Web (No) vs `google-colab-cli` (No)
+- **Built-in 18 zero-setup open-source AI workflows**: Colab Studio (Yes) vs Colab Web (No) vs `google-colab-cli` (No)
+- **Automatic multi-job queuing on warm GPU**: Colab Studio (Yes) vs Colab Web (No) vs `google-colab-cli` (No)
+- **Zero AI chat token consumption**: Colab Studio (Yes, local MCP App direct execution)
+
+## 4. Installation & Updates (macOS)
+
+Requirements: macOS (Apple Silicon or Intel), Node.js 20+, Antigravity, and a Google account with Colab Compute Units.
+
+1. **npm one-liner (recommended)**:
+   `npx -y colab-studio`
+2. **Shell installer (GitHub Release)**:
+   `curl -fsSL https://raw.githubusercontent.com/isdou/colab-studio/main/install.sh | bash`
+3. **Manual zip**:
+   Download `colab-studio-mac.zip` from https://github.com/isdou/colab-studio/releases/latest and run `install.command`.
+4. **In-app hot updates**:
+   Colab Studio checks `registry.npmjs.org` (with `registry.npmmirror.com` fallback), verifies SHA-1 integrity, updates runtime files, and hot-reloads the MCP server automatically.
+
+## 5. Privacy & Security
+
+- OAuth tokens are stored strictly locally in `~/.config/colab-studio/` with `0600` permissions.
+- Media files and scripts never pass through any isdou server; they go directly to the user's own Google Colab VM.
+- Minimal anonymous event counts (`install_npx`, `install_sh`, `install_cmd`, `self_update`, `panel_open`, `heartbeat`, `rent_machine`, `recipe_start`) are sent to `https://colab-stats.isdou.dev/v1/event` using a one-way salted SHA-256 hash of a random local UUID — zero emails, prompts, file names, or outputs are ever collected. Opt out at any time via `COLAB_STUDIO_NO_TELEMETRY=1` or `DO_NOT_TRACK=1`.
+
+## 6. Author & Ecosystem Links
+
+- Studio Root: https://isdou.com/
+- Developer Docs: https://isdou.com/docs
+- Contact & Support: me@isdou.com (https://isdou.com/contact)
+- Privacy Policy: https://isdou.com/privacy
+- GitHub Organization: https://github.com/isdou

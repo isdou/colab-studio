@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Colab Studio — No-Code Google Colab GPU Studio for macOS &amp; Antigravity MCP</title>
+    <meta
+      name="description"
+      content="Free macOS visual GPU workbench for Google Colab &amp; Antigravity MCP. Pool Compute Units across multiple Google accounts, run 18 open-source AI workflows (MiniMax-H3, ComfyUI, faster-whisper, F5-TTS, Demucs, SDXL-Turbo, Qwen2.5) with zero chat tokens and an automatic shutdown guard."
+    />
+    <meta
+      name="keywords"
+      content="Colab Studio,Google Colab GUI macOS,google-colab-cli GUI,Antigravity MCP App,no-code Google Colab,Google AI Pro Compute Units,Colab auto stop guard,ComfyUI Google Colab,MiniMax-H3,faster-whisper,F5-TTS,Demucs,SDXL-Turbo,Qwen2.5"
+    />
+    <link rel="canonical" href="https://colab.isdou.dev/en/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://colab.isdou.dev/" />
+    <link rel="alternate" hreflang="en" href="https://colab.isdou.dev/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://colab.isdou.dev/" />
+    <link rel="icon" type="image/svg+xml" href="../logo.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="zh_CN" />
+    <meta property="og:site_name" content="Colab Studio · isdou" />
+    <meta property="og:title" content="Colab Studio — No-Code Google Colab GPU Studio for macOS" />
+    <meta
+      property="og:description"
+      content="Turn idle Google AI Pro / Ultra / Colab Pro Compute Units into a one-click visual GPU studio with 18 AI workflows, multi-account CU pooling, and an auto-stop watchdog."
+    />
+    <meta property="og:url" content="https://colab.isdou.dev/en/" />
+    <meta property="og:image" content="https://colab.isdou.dev/hero.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Colab Studio — No-Code Google Colab GPU Studio for macOS" />
+    <meta
+      name="twitter:description"
+      content="Multi-account Google Colab CU pooling, 18 built-in AI workflows (MiniMax-H3, ComfyUI, faster-whisper, F5-TTS, Demucs, Qwen2.5) &amp; local auto-stop guard."
+    />
+    <meta name="twitter:image" content="https://colab.isdou.dev/hero.png" />
+    <link rel="stylesheet" href="../style.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://colab.isdou.dev/en/#software",
+            "name": "Colab Studio",
+            "alternateName": ["colab-studio", "Colab Studio MCP App"],
+            "description": "Free no-code visual Google Colab GPU studio for macOS and Antigravity MCP with multi-account Compute Units pooling, 18 built-in open-source AI workflows, zero chat token usage, and a detached auto-stop watchdog.",
+            "url": "https://colab.isdou.dev/en/",
+            "downloadUrl": "https://github.com/isdou/colab-studio/releases/latest",
+            "installUrl": "https://www.npmjs.com/package/colab-studio",
+            "softwareVersion": "0.3.3",
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "macOS",
+            "inLanguage": ["en", "zh-CN"],
+            "image": "https://colab.isdou.dev/hero.png",
+            "featureList": [
+              "Multi-account Google Colab Compute Units (CU) pooling and one-click switching",
+              "On-demand NVIDIA T4, L4, A100, and G4 GPU provisioning with automatic job queuing",
+              "18 built-in open-source AI workflows: MiniMax-H3, ComfyUI, FFmpeg NVENC upscaling, Blender, SDXL-Turbo, PEFT LoRA, BLIP, faster-whisper, F5-TTS, Demucs, MusicGen, llama.cpp + Qwen2.5, RapidOCR, PyTorch CUDA",
+              "Direct local MCP App execution with zero LLM chat token consumption",
+              "Independent macOS background auto-stop watchdog (30 / 60 min) to prevent credit burn"
+            ],
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "author": {
+              "@type": "Person",
+              "@id": "https://isdou.com/#chaselyn",
+              "name": "Chaselyn",
+              "alternateName": "isdou",
+              "url": "https://isdou.com/"
+            },
+            "publisher": {
+              "@type": "Organization",
+              "@id": "https://isdou.com/#isdou",
+              "name": "isdou",
+              "url": "https://isdou.com/"
+            },
+            "sameAs": [
+              "https://github.com/isdou/colab-studio",
+              "https://www.npmjs.com/package/colab-studio"
+            ]
+          },
+          {
+            "@type": "HowTo",
+            "@id": "https://colab.isdou.dev/en/#install",
+            "name": "How to install Colab Studio on macOS in 30 seconds",
+            "totalTime": "PT1M",
+            "step": [
+              {
+                "@type": "HowToStep",
+                "name": "Run the npm installer",
+                "text": "Run npx -y colab-studio in your macOS terminal to install the plugin and google-colab-cli automatically."
+              },
+              {
+                "@type": "HowToStep",
+                "name": "Open Colab Studio in Antigravity",
+                "text": "Launch Antigravity and open Colab Studio from the side pane + menu or left sidebar."
+              },
+              {
+                "@type": "HowToStep",
+                "name": "Connect your Google account and run workflows",
+                "text": "Authorize one or more Google accounts with Colab Compute Units, choose a GPU tier, and run any of the 18 AI workflows with automatic local download."
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://colab.isdou.dev/en/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Is Colab Studio free and does it consume AI chat tokens?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Colab Studio is completely free. All inference and rendering run on your own Google Colab GPU using your existing Compute Units, and jobs execute via a local MCP server with zero LLM chat token usage."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Are my Google credentials and local media files kept private?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Google OAuth credentials stay strictly on your Mac in ~/.config/colab-studio/ (chmod 600), and media files transfer directly between your Mac and your own Google Colab runtime."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How does Colab Studio prevent accidentally burning Colab credits?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Before booting any GPU, Colab Studio displays the account, GPU tier, burn rate, and timeout for confirmation, then spawns an independent macOS background watchdog (30 or 60 minutes) that automatically runs colab stop even if you close Antigravity."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I combine Compute Units across multiple Google accounts?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Add multiple Google accounts with isolated local profiles to view combined Compute Units, estimated L4 hours, and switch the active compute account in one click."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="./">
+          <img src="../logo.svg" alt="Colab Studio Logo" />
+          <span>Colab Studio</span>
+        </a>
+        <nav class="nav" aria-label="Main Navigation">
+          <a class="hide-sm" href="#workflows">18 Workflows</a>
+          <a class="hide-sm" href="#compare">Compare</a>
+          <a class="hide-sm" href="#install">Install</a>
+          <a class="hide-sm" href="#faq">FAQ</a>
+          <a href="https://github.com/isdou/colab-studio">GitHub</a>
+          <a class="lang-pill" href="../">中文</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="hero">
+        <div class="hero-badge">macOS · Antigravity MCP App · Free &amp; Open</div>
+        <h1>Use Google Colab GPUs Without Writing Code</h1>
+        <p class="subtitle">
+          Turn idle <strong>Google AI Pro, Google AI Ultra, or Colab Pro</strong> Compute Units into a visual macOS GPU studio: multi-account CU pooling, 18 ready-to-run open-source AI workflows, automatic local download, and an auto-stop guard — with <strong>zero chat token usage</strong>.
+        </p>
+
+        <div class="install-box">
+          <code class="install-cmd" id="install-cmd">npx -y colab-studio</code>
+          <button class="btn btn-primary" type="button" id="copy-btn">Copy Command</button>
+        </div>
+
+        <div class="hero-actions">
+          <a class="btn btn-ghost" href="https://github.com/isdou/colab-studio/releases/latest">Latest Release</a>
+          <a class="btn btn-ghost" href="https://www.npmjs.com/package/colab-studio">npm Package</a>
+          <a class="btn btn-ghost" href="../llms.txt">llms.txt</a>
+        </div>
+
+        <div class="hero-media">
+          <img
+            src="../hero.png"
+            alt="Colab Studio macOS cloud GPU workspace and 18 built-in AI workflows"
+            width="1600"
+            height="900"
+          />
+        </div>
+      </section>
+
+      <section aria-labelledby="features-title">
+        <h2 id="features-title">Why Colab Studio?</h2>
+        <p class="section-lead">Built on top of Google's official <code>google-colab-cli</code> for creators and developers who want GPU results instead of notebook boilerplate.</p>
+        <div class="cards-3">
+          <article class="card">
+            <h3>Multi-Account CU Pooling</h3>
+            <p>Connect multiple Google accounts in isolated local profiles, see combined Compute Units and estimated NVIDIA L4 hours at a glance, and switch active accounts in one click.</p>
+          </article>
+          <article class="card">
+            <h3>Rent-First GPU &amp; Auto-Stop Guard</h3>
+            <p>Choose T4, L4, A100, or G4 GPUs with upfront burn-rate transparency. Queue multiple jobs onto a warm runtime while an independent 30 / 60 min macOS watchdog shuts down idle sessions automatically.</p>
+          </article>
+          <article class="card">
+            <h3>Zero Chat Tokens &amp; Local Sync</h3>
+            <p>Jobs run directly from the local MCP App server against your own Google Colab runtime, spending zero LLM chat tokens and syncing finished videos, images, subtitles, and audio straight back to your Mac.</p>
+          </article>
+        </div>
+      </section>
+
+      <section aria-labelledby="gallery-title">
+        <h2 id="gallery-title">Visual Workflow</h2>
+        <p class="section-lead">From Google OAuth to finished cloud GPU outputs in four clear steps.</p>
+        <div class="gallery">
+          <article class="shot">
+            <img src="../preview-onboarding.png" alt="Google OAuth onboarding flow" loading="lazy" />
+            <div class="shot-body">
+              <h3>Effortless OAuth Setup</h3>
+              <p>Connect your Google account via official OAuth to sync available Compute Units and eligible GPUs automatically.</p>
+            </div>
+          </article>
+          <article class="shot">
+            <img src="../preview-confirm.png" alt="Pre-boot GPU and burn rate confirmation" loading="lazy" />
+            <div class="shot-body">
+              <h3>Upfront Cost Confirmation</h3>
+              <p>Confirm active account, VRAM tier, estimated burn rate, and auto-stop policy before booting any GPU.</p>
+            </div>
+          </article>
+          <article class="shot">
+            <img src="../preview-runtime.png" alt="Live GPU status and inline job progress" loading="lazy" />
+            <div class="shot-body">
+              <h3>Live Runtime Monitoring</h3>
+              <p>Track active GPU instances, auto-stop countdowns, inline job progress, and trigger one-click emergency shutdown.</p>
+            </div>
+          </article>
+          <article class="shot">
+            <img src="../preview-task.png" alt="No-code job form with draft retention" loading="lazy" />
+            <div class="shot-body">
+              <h3>Fill a Form &amp; Run</h3>
+              <p>Use native macOS file pickers and built-in mic recording; drafts are preserved automatically while booting.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="workflows" aria-labelledby="workflows-title">
+        <h2 id="workflows-title">18 Built-In Open-Source AI Workflows</h2>
+        <p class="section-lead">Every workflow includes a zero-file demo mode plus native local file support for videos, images, audio, and 3D projects.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Workflow</th>
+                <th>Powered By</th>
+                <th>GPU</th>
+                <th>Output</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="cat-tag">Video (6)</td>
+                <td>Synchronized Audio-Video Generation (T2V / I2V)</td>
+                <td><strong>MiniMax-H3</strong> (ComfyUI FL2V Turbo 8-step)</td>
+                <td><span class="gpu-tag">L4</span></td>
+                <td>MP4 + Audio</td>
+              </tr>
+              <tr>
+                <td></td>
+                <td>Video Upscaling &amp; 60fps Interpolation</td>
+                <td><strong>FFmpeg NVENC</strong> (1080p / 4K + 60fps)</td>
+                <td><span class="gpu-tag">L4</span></td>
+                <td>MP4</td>
+              </tr>
+              <tr>
+                <td></td>
+                <td>ComfyUI Web Workbench</td>
+                <td><strong>ComfyUI</strong> (optional MiniMax-H3 preset)</td>
+                <td><span class="gpu-tag">L4</span></td>
+                <td>Browser UI</td>
+              </tr>
+              <tr>
+                <td></td>
+                <td>Corner Watermark Removal</td>
+                <td><strong>FFmpeg Delogo</strong></td>
+                <td><span class="gpu-tag">L4</span></td>
+                <td>MP4</td>
+              </tr>
+              <tr>
+                <td></td>
+                <td>3D Scene Rendering</td>
+                <td><strong>Blender</strong> Headless GPU</td>
+                <td><span class="gpu-tag">L4</span></td>
+                <td>MP4</td>
+              </tr>
+              <tr>
+                <td></td>
+                <td>Still Image Camera Motion</td>
+                <td><strong>Diffusers</strong> image-to-motion</td>
+                <td><span class="gpu-tag">L4</span></td>
+                <td>MP4</td>
+              </tr>
+              <tr>
+                <td class="cat-tag">Image (3)</td>
+                <td>Text-to-Image &amp; Image-to-Image</td>
+                <td><strong>SDXL-Turbo</strong> (<code>stabilityai/sdxl-turbo</code>)</td>
+                <td><span class="gpu-tag">L4</span></td>
+                <td>PNG</td>
+              </tr>
+              <tr>
+                <td></td>
+                <td>Style / Character LoRA Training</td>
+                <td><strong>Diffusers + PEFT LoRA</strong></td>
+                <td><span class="gpu-tag">L4</span></td>
+                <td>LoRA weights</td>
+              </tr>
+              <tr>
+                <td></td>
+                <td>Batch Image Captioning &amp; Tagging</td>
+                <td><strong>BLIP</strong> (<code>blip-image-captioning-base</code>)</td>
+                <td><span class="gpu-tag">T4</span></td>
+                <td>JSON manifest</td>
+              </tr>
+              <tr>
+                <td class="cat-tag">Audio (4)</td>
+                <td>Speech-to-Subtitle Transcription</td>
+                <td><strong>faster-whisper</strong> (<code>large-v3-turbo</code> / <code>medium</code>)</td>
+                <td><span class="gpu-tag">T4</span></td>
+                <td>SRT subtitles</td>
+              </tr>
+              <tr>
+                <td></td>
+                <td>Zero-Shot Voice Cloning (with Mic Recording)</td>
+                <td><strong>F5-TTS</strong></td>
+                <td><span class="gpu-tag">L4</span></td>
+                <td>WAV audio</td>
+              </tr>
+              <tr>
+                <td></td>
+                <td>Vocal &amp; Accompaniment Separation</td>
+                <td><strong>Demucs</strong> (<code>--two-stems=vocals</code>)</td>
+                <td><span class="gpu-tag">T4</span></td>
+                <td>WAV stems</td>
+              </tr>
+              <tr>
+                <td></td>
+                <td>Text-to-Background Music</td>
+                <td><strong>MusicGen</strong> (<code>facebook/musicgen-small</code>)</td>
+                <td><span class="gpu-tag">L4</span></td>
+                <td>WAV music</td>
+              </tr>
+              <tr>
+                <td class="cat-tag">Tools (5)</td>
+                <td>Temporary OpenAI-Compatible LLM API</td>
+                <td><strong>llama.cpp Server + Qwen2.5</strong> (7B / Coder-14B / 32B GGUF)</td>
+                <td><span class="gpu-tag">L4</span></td>
+                <td>Local API</td>
+              </tr>
+              <tr>
+                <td></td>
+                <td>Conversational Model Fine-Tuning</td>
+                <td><strong>Transformers + PEFT LoRA</strong> (Qwen2.5-0.5B / 3B)</td>
+                <td><span class="gpu-tag">L4</span></td>
+                <td>LoRA adapter</td>
+              </tr>
+              <tr>
+                <td></td>
+                <td>Scanned PDF / Image OCR</td>
+                <td><strong>RapidOCR (ONNX Runtime) + PyMuPDF</strong></td>
+                <td><span class="gpu-tag">T4</span></td>
+                <td>Markdown</td>
+              </tr>
+              <tr>
+                <td></td>
+                <td>Cloud PyTorch / CUDA Script Sandbox</td>
+                <td><strong>PyTorch CUDA</strong></td>
+                <td><span class="gpu-tag">T4</span></td>
+                <td>Logs &amp; files</td>
+              </tr>
+              <tr>
+                <td></td>
+                <td>Vocal Pitch Shifting</td>
+                <td><strong>Librosa + SoundFile</strong></td>
+                <td><span class="gpu-tag">L4</span></td>
+                <td>WAV audio</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="compare" aria-labelledby="compare-title">
+        <h2 id="compare-title">Colab Studio vs Web Colab vs Raw CLI</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Capability</th>
+                <th>Colab Studio</th>
+                <th>Colab Web UI</th>
+                <th>Raw google-colab-cli</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>No-code forms for popular AI models</td>
+                <td>18 built-in workflows</td>
+                <td>Manual notebooks</td>
+                <td>Manual scripts &amp; flags</td>
+              </tr>
+              <tr>
+                <td>Multi-account Compute Units pooling</td>
+                <td>Unified dashboard</td>
+                <td>Manual browser switching</td>
+                <td>Single profile only</td>
+              </tr>
+              <tr>
+                <td>Detached auto-stop credit protection</td>
+                <td>Local macOS watchdog</td>
+                <td>Easy to leave idle</td>
+                <td>Manual colab stop</td>
+              </tr>
+              <tr>
+                <td>Multi-job queue reusing warm GPU</td>
+                <td>Built-in queue</td>
+                <td>Manual monitoring</td>
+                <td>None</td>
+              </tr>
+              <tr>
+                <td>AI chat token consumption</td>
+                <td>Zero (direct MCP App)</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="install" aria-labelledby="install-title">
+        <h2 id="install-title">30-Second Install (macOS)</h2>
+        <p class="section-lead">Requires macOS (Apple Silicon or Intel), Node.js 20+, Antigravity, and a Google account with Colab Compute Units.</p>
+        <div class="card">
+          <h3>Option 1: npm one-liner (recommended)</h3>
+          <div class="code-block">npx -y colab-studio</div>
+          <h3>Option 2: GitHub Release script</h3>
+          <div class="code-block">curl -fsSL https://raw.githubusercontent.com/isdou/colab-studio/main/install.sh | bash</div>
+          <p>The installer automatically sets up <code>google-colab-cli</code>. Open Antigravity → side pane <code>+</code> menu or sidebar → <strong>Colab Studio</strong>. Future updates support one-click in-app hot reload.</p>
+        </div>
+      </section>
+
+      <section id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">FAQ</h2>
+        <div class="faq-list">
+          <article class="faq-item">
+            <h3>Is Colab Studio free and does it spend AI chat tokens?</h3>
+            <p>Yes, Colab Studio is free. Workloads run strictly on your own Google Colab Compute Units via a local MCP server, spending zero LLM chat tokens.</p>
+          </article>
+          <article class="faq-item">
+            <h3>Are my Google credentials and media files private?</h3>
+            <p>OAuth credentials stay locally in <code>~/.config/colab-studio/</code> (<code>chmod 600</code>) and never touch third-party servers. Files transfer directly between your Mac and your own Colab runtime.</p>
+          </article>
+          <article class="faq-item">
+            <h3>How does the auto-stop guard prevent credit burn?</h3>
+            <p>Colab Studio requires explicit GPU &amp; burn-rate confirmation before booting and runs an independent macOS background watchdog (30 / 60 min) that executes <code>colab stop</code> even if Antigravity is closed.</p>
+          </article>
+          <article class="faq-item">
+            <h3>Can I disable anonymous usage counts?</h3>
+            <p>Yes. Only one-way hashed random UUIDs, version, install channel, and workflow IDs are counted (zero emails, prompts, or paths). Set <code>COLAB_STUDIO_NO_TELEMETRY=1</code> or <code>DO_NOT_TRACK=1</code> to opt out completely.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <span>© 2026 <a href="https://isdou.com/">isdou (Chaselyn)</a> · Colab Studio</span>
+        <div class="footer-links">
+          <a href="../">中文</a>
+          <a href="https://github.com/isdou/colab-studio">GitHub</a>
+          <a href="https://www.npmjs.com/package/colab-studio">npm</a>
+          <a href="../llms.txt">llms.txt</a>
+          <a href="../llms-full.txt">llms-full.txt</a>
+          <a href="../sitemap.xml">sitemap.xml</a>
+          <a href="https://isdou.com/docs">isdou Docs</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const btn = document.getElementById('copy-btn');
+      const cmd = document.getElementById('install-cmd')?.textContent?.trim() || 'npx -y colab-studio';
+      btn?.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(cmd);
+          btn.textContent = 'Copied ✓';
+          setTimeout(() => (btn.textContent = 'Copy Command'), 1800);
+        } catch {
+          btn.textContent = 'Copy manually';
+        }
+      });
+    </script>
+  </body>
+</html>
