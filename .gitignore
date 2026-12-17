@@ -1,0 +1,9 @@
+node_modules/
+dist/
+release/
+outputs/
+promo/
+worker/
+.env.stats
+.DS_Store
+*.log

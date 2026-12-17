@@ -27,6 +27,9 @@
   <a href="https://github.com/isdou/colab-studio/releases/latest">
     <img src="https://img.shields.io/github/v/release/isdou/colab-studio?style=flat-square&color=7565cf&labelColor=f0edfb" alt="GitHub Release" />
   </a>
+  <a href="./LICENSE">
+    <img src="https://img.shields.io/badge/license-MIT-4a8b70?style=flat-square&labelColor=edf5f0" alt="MIT License" />
+  </a>
 </p>
 
 <p>
@@ -196,6 +199,12 @@ A：从 `v0.3.2` 起，Colab Studio 仅向 `colab-stats.isdou.dev` 发送极简�
 
 **Q：支持 Windows 或 Linux 吗？**  
 A：目前正式发布版本面向 **macOS**（使用了 macOS 原生文件选择框与麦克风录音集成）。
+
+<br />
+
+## 许可证
+
+本项目基于 [MIT License](./LICENSE) 开源。
 
 <br />
 

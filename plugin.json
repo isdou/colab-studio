@@ -1,0 +1,17 @@
+{
+  "name": "colab-studio",
+  "displayName": "Colab Studio",
+  "version": "0.3.3",
+  "description": "极简 Google Colab 算力控制面板与多模态创作插件：多账号 CU 算力聚合、NVIDIA T4/L4/A100/G4 按需租用、18 个开箱即用开源 AI 场景（MiniMax-H3、ComfyUI、faster-whisper、F5-TTS、Demucs、SDXL-Turbo、Qwen2.5）与本机独立防忘关自动停机保险丝。",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "打开 Colab Studio 面板，查看我的算力余额和当前活跃 GPU",
+    "用我的 Colab 额度帮我把这段视频超分修复到 1080p",
+    "用 Colab L4 跑 MiniMax-H3 生成一条 5 秒写实有声短片"
+  ],
+  "author": {
+    "name": "isdou",
+    "url": "https://isdou.com"
+  },
+  "homepage": "https://colab.isdou.dev/"
+}

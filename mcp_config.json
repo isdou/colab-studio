@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "colab-studio": {
+      "command": "bash",
+      "args": [
+        "${PLUGIN_ROOT}/scripts/run-mcp.sh"
+      ],
+      "cwd": "${PLUGIN_ROOT}",
+      "env": {
+        "COLAB_STUDIO_APP_HTML": "${PLUGIN_ROOT}/dist/app.html",
+        "COLAB_STUDIO_DATA_DIR": "${PLUGIN_DATA}"
+      }
+    }
+  }
+}

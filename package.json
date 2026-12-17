@@ -1,0 +1,88 @@
+{
+  "name": "colab-studio",
+  "version": "0.3.3",
+  "description": "No-code Google Colab GPU studio for macOS & Antigravity MCP — multi-account CU pooling, 18 built-in AI workflows (MiniMax-H3, ComfyUI, faster-whisper, F5-TTS, Demucs, SDXL-Turbo, Qwen2.5) & auto-stop guard | 不写代码用好 Google Colab",
+  "license": "MIT",
+  "author": {
+    "name": "isdou",
+    "url": "https://isdou.com"
+  },
+  "homepage": "https://colab.isdou.dev/",
+  "bugs": {
+    "url": "https://github.com/isdou/colab-studio/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/isdou/colab-studio.git"
+  },
+  "keywords": [
+    "google-colab",
+    "google-colab-cli",
+    "colab-studio",
+    "antigravity",
+    "mcp",
+    "mcp-app",
+    "model-context-protocol",
+    "macos",
+    "cloud-gpu",
+    "gpu",
+    "no-code",
+    "ai-studio",
+    "ai-video",
+    "minimax-h3",
+    "comfyui",
+    "faster-whisper",
+    "whisper",
+    "f5-tts",
+    "voice-clone",
+    "demucs",
+    "sdxl-turbo",
+    "lora",
+    "musicgen",
+    "qwen",
+    "blender",
+    "ocr"
+  ],
+  "os": [
+    "darwin"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "type": "module",
+  "bin": {
+    "colab-studio": "bin/cli.mjs"
+  },
+  "files": [
+    "bin/cli.mjs",
+    "plugin.json",
+    "mcp_config.json",
+    "assets/logo.svg",
+    "rules/AGENTS.md",
+    "skills/colab-studio/SKILL.md",
+    "scripts/run-mcp.sh",
+    "dist/server.mjs",
+    "dist/app.html",
+    "README.md",
+    "README.en.md",
+    "llms.txt",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build:server": "esbuild src/server.ts --bundle --platform=node --format=esm --target=node20 --minify --banner:js=\"import { createRequire } from 'module'; const require = createRequire(import.meta.url);\" --outfile=dist/server.mjs",
+    "build:ui": "node scripts/build-ui.mjs",
+    "build": "npm run build:server && npm run build:ui",
+    "package": "npm run build && node scripts/package.mjs",
+    "typecheck": "tsc --noEmit",
+    "stats": "node scripts/stats.mjs",
+    "prepublishOnly": "npm run typecheck && npm run build"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/ext-apps": "^1.0.0",
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "@types/node": "^22.15.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.8.0",
+    "zod": "^3.24.2"
+  }
+}
