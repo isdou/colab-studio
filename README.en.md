@@ -27,6 +27,12 @@ A visual macOS & Antigravity MCP App studio for Google Colab — multi-account C
   <a href="./LICENSE">
     <img src="https://img.shields.io/badge/license-MIT-4a8b70?style=flat-square&labelColor=edf5f0" alt="MIT License" />
   </a>
+  <a href="https://glama.ai/mcp/servers/isdou/colab-studio">
+    <img src="https://glama.ai/mcp/servers/isdou/colab-studio/badges/score.svg" alt="Colab Studio MCP server on Glama" />
+  </a>
+  <a href="https://github.com/biTQ-m/awesome-antigravity-plugins">
+    <img src="https://img.shields.io/badge/Awesome-Antigravity%20Plugins-6366f1?style=flat-square&logo=google&logoColor=white" alt="Mentioned in Awesome Antigravity Plugins" />
+  </a>
 </p>
 
 <br />
@@ -100,6 +106,12 @@ After installing, open **Antigravity** → side pane `+` menu or sidebar → **C
 - **Does Colab Studio cost extra or spend AI chat tokens?** No. Colab Studio is free and runs tasks directly through your own Google Colab Compute Units with zero LLM chat token usage.
 - **How does Colab Studio prevent burning Colab credits by accident?** Before booting a GPU, you confirm account, GPU tier, burn rate, and auto-stop timeout. An independent macOS background watchdog calls `colab stop` on schedule even if you quit Antigravity.
 - **Can I pool Compute Units across multiple Google accounts?** Yes. Add multiple Google accounts to view total CU, estimated L4 runtime hours, and switch the active compute account in one click.
+
+## Glama MCP Server
+
+[![Colab Studio MCP server](https://glama.ai/mcp/servers/isdou/colab-studio/badge)](https://glama.ai/mcp/servers/isdou/colab-studio)
+
+Visit the [Glama MCP server listing](https://glama.ai/mcp/servers/isdou/colab-studio) to browse Colab Studio's tools, inspect its quality and security scores, or test the server online with [MCP Inspector](https://glama.ai/mcp/inspector).
 
 ## License
 

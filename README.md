@@ -30,6 +30,12 @@
   <a href="./LICENSE">
     <img src="https://img.shields.io/badge/license-MIT-4a8b70?style=flat-square&labelColor=edf5f0" alt="MIT License" />
   </a>
+  <a href="https://glama.ai/mcp/servers/isdou/colab-studio">
+    <img src="https://glama.ai/mcp/servers/isdou/colab-studio/badges/score.svg" alt="Colab Studio MCP server on Glama" />
+  </a>
+  <a href="https://github.com/biTQ-m/awesome-antigravity-plugins">
+    <img src="https://img.shields.io/badge/Awesome-Antigravity%20Plugins-6366f1?style=flat-square&logo=google&logoColor=white" alt="Mentioned in Awesome Antigravity Plugins" />
+  </a>
 </p>
 
 <p>
@@ -201,6 +207,12 @@ A：从 `v0.3.2` 起，Colab Studio 仅向 `colab-stats.isdou.dev` 发送极简�
 A：目前正式发布版本面向 **macOS**（使用了 macOS 原生文件选择框与麦克风录音集成）。
 
 <br />
+
+## Glama MCP Server
+
+[![Colab Studio MCP server](https://glama.ai/mcp/servers/isdou/colab-studio/badge)](https://glama.ai/mcp/servers/isdou/colab-studio)
+
+你可以在 [Glama MCP Server 详情页](https://glama.ai/mcp/servers/isdou/colab-studio) 浏览 Colab Studio 暴露的全部 MCP 工具定义、查看自动化安全与质量评分，或通过 [MCP Inspector](https://glama.ai/mcp/inspector) 在线测试服务器能力。
 
 ## 许可证
 
