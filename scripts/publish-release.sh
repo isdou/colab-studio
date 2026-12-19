@@ -29,6 +29,7 @@ sync_item() {
 }
 
 for item in \
+  .github \
   .gitignore \
   Dockerfile \
   LICENSE \

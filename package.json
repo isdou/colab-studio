@@ -50,6 +50,7 @@
     "node": ">=20.0.0"
   },
   "type": "module",
+  "main": "dist/server.mjs",
   "bin": {
     "colab-studio": "bin/cli.mjs"
   },
