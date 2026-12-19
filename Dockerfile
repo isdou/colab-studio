@@ -3,7 +3,7 @@ FROM node:20-slim
 WORKDIR /app
 
 COPY package.json package-lock.json tsconfig.json ./
-RUN npm ci
+RUN npm ci --force
 
 COPY plugin.json mcp_config.json ./
 COPY src ./src
